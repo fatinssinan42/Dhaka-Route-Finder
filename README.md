@@ -4,7 +4,7 @@
 
 Dhaka Route Finder finds the best route between well-known places in Dhaka using search algorithms from the course: **Breadth-First Search (BFS)**, **Uniform Cost Search (UCS)** and **A\* search**. Places are nodes of a weighted graph and main roads are edges. Every road has two costs, distance (km) and travel time (min), so the user can ask for the **shortest** or the **fastest** route, and the two answers are not always the same.
 
-> Status: Week 1. The structure, the problem formulation and the designs are done (see `others/notes/`). Week 2 adds the map data, BFS, UCS, A* and the map drawing.
+> Status: The repository includes the map data, BFS, UCS, A*, route directions and a command-line program. Traffic and re-planning are planned.
 
 ## Planned features
 
@@ -22,6 +22,8 @@ Requires Python 3.10 or newer.
 ```bash
 pip install -r requirements.txt
 python main.py
+# Or run a route directly:
+python main.py --start "Gulshan 1" --goal "Dhanmondi 27" --objective time
 ```
 
 Run the tests from the repository root:
