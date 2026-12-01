@@ -1,31 +1,31 @@
-from,to,distance_km,time_min
-Uttara,Airport,5.0,12
-Airport,Banani,8.0,18
-Airport,Bashundhara R/A,7.9,18
-Bashundhara R/A,Badda,6.3,15
-Banani,Gulshan 1,2.5,10
-Banani,Mohakhali,2.5,10
-Gulshan 1,Mohakhali,2.4,14
-Gulshan 1,Badda,1.5,7
-Badda,Rampura,2.9,8
-Rampura,Malibagh,2.0,12
-Malibagh,Motijheel,2.5,14
-Rampura,Kawran Bazar,4.0,10
-Gulshan 1,Kawran Bazar,6.0,14
-Mohakhali,Farmgate,3.2,13
-Mohakhali,Agargaon,2.8,11
-Uttara,Mirpur 10,10.9,38
-Mirpur 10,Agargaon,4.3,16
-Mirpur 10,Mohammadpur,6.6,35
-Agargaon,Farmgate,3.2,13
-Mohammadpur,Dhanmondi 27,2.7,16
-Mohammadpur,Farmgate,4.5,17
-Farmgate,Dhanmondi 27,2.1,9
-Farmgate,Kawran Bazar,1.1,8
-Kawran Bazar,Dhanmondi 27,2.6,11
-Kawran Bazar,Shahbag,1.8,8
-Kawran Bazar,Malibagh,3.0,17
-Dhanmondi 27,New Market,3.6,20
-New Market,Shahbag,1.7,10
-Shahbag,Motijheel,3.2,18
-Airport,Mirpur 10,9.2,33
+from,to,distance_km,time_min,road,type
+Uttara,Airport,5.0,12,Airport Road,highway
+Airport,Banani,8.0,18,Airport Road,highway
+Airport,Bashundhara R/A,7.9,18,Kuril Flyover,highway
+Bashundhara R/A,Badda,6.3,15,Pragati Sarani,highway
+Banani,Gulshan 1,2.5,10,Kemal Ataturk Avenue,main
+Banani,Mohakhali,2.5,10,Airport Road,main
+Gulshan 1,Mohakhali,2.4,14,Gulshan-Mohakhali Road,busy
+Gulshan 1,Badda,1.5,7,Gulshan-Badda Link Road,main
+Badda,Rampura,2.9,8,Pragati Sarani,highway
+Rampura,Malibagh,2.0,12,DIT Road,busy
+Malibagh,Motijheel,2.5,14,DIT Road,busy
+Rampura,Kawran Bazar,4.0,10,Hatirjheel Road,highway
+Gulshan 1,Kawran Bazar,6.0,14,Hatirjheel Road,highway
+Mohakhali,Farmgate,3.2,13,Tejgaon Link Road,main
+Mohakhali,Agargaon,2.8,11,Bijoy Sarani,main
+Uttara,Mirpur 10,10.9,38,Kalshi Road,main
+Mirpur 10,Agargaon,4.3,16,Begum Rokeya Sarani,main
+Mirpur 10,Mohammadpur,6.6,35,Mirpur Road,busy
+Agargaon,Farmgate,3.2,13,Begum Rokeya Sarani,main
+Mohammadpur,Dhanmondi 27,2.7,16,Mirpur Road,busy
+Mohammadpur,Farmgate,4.5,17,Manik Mia Avenue,main
+Farmgate,Dhanmondi 27,2.1,9,Manik Mia Avenue,main
+Farmgate,Kawran Bazar,1.1,8,Kazi Nazrul Islam Avenue,busy
+Kawran Bazar,Dhanmondi 27,2.6,11,Panthapath,main
+Kawran Bazar,Shahbag,1.8,8,Kazi Nazrul Islam Avenue,main
+Kawran Bazar,Malibagh,3.0,17,Moghbazar Road,busy
+Dhanmondi 27,New Market,3.6,20,Mirpur Road,busy
+New Market,Shahbag,1.7,10,Nilkhet Road,busy
+Shahbag,Motijheel,3.2,18,Topkhana Road,busy
+Airport,Mirpur 10,9.2,33,Kalshi Flyover,main
