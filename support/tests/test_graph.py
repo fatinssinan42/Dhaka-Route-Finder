@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from support.graph import load_map, validate
+from support.graph import ROAD_TYPES, load_map, load_road_info, validate
 
 
 class RealMapTest(unittest.TestCase):
@@ -23,6 +23,25 @@ class RealMapTest(unittest.TestCase):
 
     def test_map_has_no_problems(self):
         self.assertEqual(validate(self.graph, self.coords), [])
+
+    def test_every_road_has_a_name_and_type(self):
+        info = load_road_info()
+        self.assertEqual(len(info), 30)
+        for a, nbrs in self.graph.items():
+            for b in nbrs:
+                road = info[frozenset((a, b))]
+                self.assertTrue(road["road"])
+                self.assertIn(road["type"], ROAD_TYPES)
+
+    def test_highways_are_faster_than_busy_roads(self):
+        info = load_road_info()
+        speed = {t: [] for t in ROAD_TYPES}
+        for a, nbrs in self.graph.items():
+            for b, (km, mins) in nbrs.items():
+                speed[info[frozenset((a, b))]["type"]].append(km / mins * 60)
+        avg = {t: sum(v) / len(v) for t, v in speed.items()}
+        self.assertGreater(avg["highway"], avg["main"])
+        self.assertGreater(avg["main"], avg["busy"])
 
 
 class ValidateTest(unittest.TestCase):
@@ -46,6 +65,13 @@ class ValidateTest(unittest.TestCase):
     def test_unknown_place_name(self):
         with self.assertRaises(ValueError):
             self._load("A,23.78,90.40\n", "A,Dhanmondi,2.0,5\n")
+
+    def test_unknown_road_type(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "roads.csv")
+            path.write_text("from,to,distance_km,time_min,road,type\nA,B,2.0,5,Test Road,motorway\n")
+            with self.assertRaises(ValueError):
+                load_road_info(path)
 
 
 if __name__ == "__main__":
