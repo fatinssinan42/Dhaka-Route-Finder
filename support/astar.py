@@ -5,7 +5,8 @@ Graph format (shared with search.py):
 coords[place] = (lat, lon) is used for the straight-line heuristic.
 
 Like BFS and UCS, astar() returns (path, cost, stats) where stats holds
-the nodes expanded, the largest frontier size and the run time in ms.
+the nodes expanded (and their order), the largest frontier size and
+the run time in ms.
 """
 
 import heapq
@@ -53,7 +54,7 @@ def astar(graph, coords, start, goal, objective="distance", heuristic=None):
     frontier = [(h(start), next(tie), 0.0, start)]
     best_g = {start: 0.0}
     parent = {start: None}
-    expanded = 0
+    order = []  # places in the order they were expanded
     max_frontier = 1
 
     while frontier:
@@ -65,8 +66,8 @@ def astar(graph, coords, start, goal, objective="distance", heuristic=None):
             while node is not None:
                 path.append(node)
                 node = parent[node]
-            return path[::-1], g, _stats(expanded, max_frontier, t0)
-        expanded += 1
+            return path[::-1], g, _stats(order, max_frontier, t0)
+        order.append(node)
         for nbr, costs in graph[node].items():
             new_g = g + costs[idx]
             if new_g < best_g.get(nbr, math.inf):
@@ -75,7 +76,7 @@ def astar(graph, coords, start, goal, objective="distance", heuristic=None):
                 heapq.heappush(frontier, (new_g + h(nbr), next(tie), new_g, nbr))
         max_frontier = max(max_frontier, len(frontier))
 
-    return None, math.inf, _stats(expanded, max_frontier, t0)
+    return None, math.inf, _stats(order, max_frontier, t0)
 
 
 def admissibility_violations(graph, coords, goal, objective="distance"):
@@ -93,9 +94,10 @@ def admissibility_violations(graph, coords, goal, objective="distance"):
     return bad
 
 
-def _stats(expanded, max_frontier, t0):
+def _stats(order, max_frontier, t0):
     return {
-        "expanded": expanded,
+        "expanded": len(order),
+        "expanded_order": order,
         "max_frontier": max_frontier,
         "time_ms": (time.perf_counter() - t0) * 1000,
     }

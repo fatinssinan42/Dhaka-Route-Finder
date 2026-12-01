@@ -29,6 +29,12 @@ class AStarTest(unittest.TestCase):
         self.assertAlmostEqual(cost, 7.7)
         self.assertEqual(stats["expanded"], 4)
 
+    def test_expansion_order_is_recorded(self):
+        _, _, stats = astar(TOY, COORDS, "G", "D", "distance")
+        self.assertEqual(stats["expanded_order"][0], "G")
+        self.assertEqual(len(stats["expanded_order"]), stats["expanded"])
+        self.assertNotIn("D", stats["expanded_order"])  # the goal is reached, not expanded
+
     def test_fastest_route_differs(self):
         path, cost, _ = astar(TOY, COORDS, "G", "D", "time")
         self.assertEqual(path, ["G", "K", "D"])
