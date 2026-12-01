@@ -1,11 +1,13 @@
 """Load the Dhaka map from data/ and check it for errors.
 
     places.csv: name, lat, lon
-    roads.csv:  from, to, distance_km, time_min   (roads are two-way)
+    roads.csv:  from, to, distance_km, time_min, road, type   (roads are two-way)
 
 The map is returned as:
     graph[place][neighbour] = (distance_km, time_min)
     coords[place] = (lat, lon)
+Road names and types are kept separately, so the search code only sees costs:
+    road_info[frozenset({a, b})] = {"road": name, "type": highway | main | busy}
 """
 
 import csv
@@ -15,6 +17,7 @@ from pathlib import Path
 from support.geo import haversine_km
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+ROAD_TYPES = ("highway", "main", "busy")
 
 
 def load_places(path=DATA_DIR / "places.csv"):
@@ -33,6 +36,18 @@ def load_roads(places, path=DATA_DIR / "roads.csv"):
                     raise ValueError(f"Unknown place in roads.csv: {x!r}")
                 graph[x][y] = costs
     return graph
+
+
+def load_road_info(path=DATA_DIR / "roads.csv"):
+    """Return {frozenset({a, b}): {"road": name, "type": type}} for every road."""
+    info = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            kind = row.get("type", "main").strip()
+            if kind not in ROAD_TYPES:
+                raise ValueError(f"Unknown road type {kind!r} for {row['from']} - {row['to']}")
+            info[frozenset((row["from"].strip(), row["to"].strip()))] = {"road": row.get("road", "").strip(), "type": kind}
+    return info
 
 
 def load_map(data_dir=DATA_DIR):
@@ -74,5 +89,7 @@ if __name__ == "__main__":
     g, c = load_map()
     roads = sum(len(n) for n in g.values()) // 2
     print(f"{len(g)} places, {roads} roads")
+    types = [r["type"] for r in load_road_info().values()]
+    print(", ".join(f"{types.count(t)} {t}" for t in ROAD_TYPES))
     issues = validate(g, c)
     print("\n".join(issues) if issues else "Map OK: no problems found")
