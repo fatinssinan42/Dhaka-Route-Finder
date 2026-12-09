@@ -6,7 +6,8 @@ Graph format (shared with astar.py):
 Both functions return (path, cost, stats):
     path  - list of places from start to goal, or None if unreachable
     cost  - total distance (km) or time (min) of the path, by objective
-    stats - nodes expanded, largest frontier size, run time in ms
+    stats - nodes expanded (and the order they were expanded in),
+            largest frontier size, run time in ms
 """
 
 import heapq
@@ -33,26 +34,26 @@ def bfs(graph, start, goal, objective="distance"):
     """
     t0 = time.perf_counter()
     if start == goal:
-        return [start], 0, _stats(0, 1, t0)
+        return [start], 0, _stats([], 1, t0)
     frontier = deque([start])
     parent = {start: None}
-    expanded = 0
+    order = []  # places in the order they were expanded
     max_frontier = 1
 
     while frontier:
         node = frontier.popleft()
-        expanded += 1
+        order.append(node)
         for nbr in graph[node]:
             if nbr in parent:
                 continue
             parent[nbr] = node
             if nbr == goal:
                 path = _rebuild(parent, goal)
-                return path, path_cost(graph, path, objective), _stats(expanded, max_frontier, t0)
+                return path, path_cost(graph, path, objective), _stats(order, max_frontier, t0)
             frontier.append(nbr)
         max_frontier = max(max_frontier, len(frontier))
 
-    return None, math.inf, _stats(expanded, max_frontier, t0)
+    return None, math.inf, _stats(order, max_frontier, t0)
 
 
 def ucs(graph, start, goal, objective="distance"):
@@ -68,7 +69,7 @@ def ucs(graph, start, goal, objective="distance"):
     frontier = [(0, next(tie), start)]
     best = {start: 0}
     parent = {start: None}
-    expanded = 0
+    order = []  # places in the order they were expanded
     max_frontier = 1
 
     while frontier:
@@ -76,8 +77,8 @@ def ucs(graph, start, goal, objective="distance"):
         if g > best[node]:
             continue  # outdated entry, a cheaper path was found later
         if node == goal:
-            return _rebuild(parent, goal), g, _stats(expanded, max_frontier, t0)
-        expanded += 1
+            return _rebuild(parent, goal), g, _stats(order, max_frontier, t0)
+        order.append(node)
         for nbr, costs in graph[node].items():
             new_g = g + costs[idx]
             if new_g < best.get(nbr, math.inf):
@@ -86,7 +87,7 @@ def ucs(graph, start, goal, objective="distance"):
                 heapq.heappush(frontier, (new_g, next(tie), nbr))
         max_frontier = max(max_frontier, len(frontier))
 
-    return None, math.inf, _stats(expanded, max_frontier, t0)
+    return None, math.inf, _stats(order, max_frontier, t0)
 
 
 def _rebuild(parent, goal):
@@ -98,9 +99,10 @@ def _rebuild(parent, goal):
     return path[::-1]
 
 
-def _stats(expanded, max_frontier, t0):
+def _stats(order, max_frontier, t0):
     return {
-        "expanded": expanded,
+        "expanded": len(order),
+        "expanded_order": order,
         "max_frontier": max_frontier,
         "time_ms": (time.perf_counter() - t0) * 1000,
     }
