@@ -8,6 +8,9 @@ The map is returned as:
     coords[place] = (lat, lon)
 Road names and types are kept separately, so the search code only sees costs:
     road_info[frozenset({a, b})] = {"road": name, "type": highway | main | busy}
+
+Traffic scenarios (traffic.csv: scenario, from, to, time_factor) slow down
+some roads. apply_traffic() returns a new graph; distances never change.
 """
 
 import csv
@@ -48,6 +51,31 @@ def load_road_info(path=DATA_DIR / "roads.csv"):
                 raise ValueError(f"Unknown road type {kind!r} for {row['from']} - {row['to']}")
             info[frozenset((row["from"].strip(), row["to"].strip()))] = {"road": row.get("road", "").strip(), "type": kind}
     return info
+
+
+def load_traffic(path=DATA_DIR / "traffic.csv"):
+    """Return {scenario: {frozenset({a, b}): time_factor}}."""
+    scenarios = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            factor = float(row["time_factor"])
+            if factor < 1:
+                raise ValueError(f"Traffic can only slow a road down (factor {factor} < 1)")
+            road = frozenset((row["from"].strip(), row["to"].strip()))
+            scenarios.setdefault(row["scenario"].strip(), {})[road] = factor
+    return scenarios
+
+
+def apply_traffic(graph, factors):
+    """Return a copy of graph with each listed road's time multiplied by its factor."""
+    jammed = {a: dict(nbrs) for a, nbrs in graph.items()}
+    for road, factor in factors.items():
+        a, b = tuple(road)
+        if b not in graph.get(a, {}):
+            raise ValueError(f"Traffic on a road that does not exist: {a} - {b}")
+        km, mins = graph[a][b]
+        jammed[a][b] = jammed[b][a] = (km, round(mins * factor))
+    return jammed
 
 
 def load_map(data_dir=DATA_DIR):
@@ -91,5 +119,7 @@ if __name__ == "__main__":
     print(f"{len(g)} places, {roads} roads")
     types = [r["type"] for r in load_road_info().values()]
     print(", ".join(f"{types.count(t)} {t}" for t in ROAD_TYPES))
+    for name, factors in load_traffic().items():
+        print(f"traffic scenario {name}: {len(factors)} slow roads")
     issues = validate(g, c)
     print("\n".join(issues) if issues else "Map OK: no problems found")
