@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from support.graph import ROAD_TYPES, load_map, load_road_info, validate
+from support.graph import ROAD_TYPES, apply_traffic, load_map, load_road_info, load_traffic, validate
 
 
 class RealMapTest(unittest.TestCase):
@@ -42,6 +42,36 @@ class RealMapTest(unittest.TestCase):
         avg = {t: sum(v) / len(v) for t, v in speed.items()}
         self.assertGreater(avg["highway"], avg["main"])
         self.assertGreater(avg["main"], avg["busy"])
+
+
+class TrafficTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.graph, cls.coords = load_map()
+        cls.scenarios = load_traffic()
+
+    def test_scenarios_exist(self):
+        self.assertEqual(set(self.scenarios), {"office_rush", "hatirjheel_jam", "old_dhaka_rush"})
+
+    def test_traffic_only_changes_time(self):
+        jammed = apply_traffic(self.graph, self.scenarios["hatirjheel_jam"])
+        km, mins = self.graph["Gulshan 1"]["Kawran Bazar"]
+        self.assertEqual(jammed["Gulshan 1"]["Kawran Bazar"], (km, round(mins * 3)))
+        self.assertEqual(jammed["Kawran Bazar"]["Gulshan 1"], jammed["Gulshan 1"]["Kawran Bazar"])
+        self.assertEqual(jammed["Banani"], self.graph["Banani"])  # untouched road
+
+    def test_original_graph_is_not_changed(self):
+        before = self.graph["Uttara"]["Airport"]
+        apply_traffic(self.graph, self.scenarios["office_rush"])
+        self.assertEqual(self.graph["Uttara"]["Airport"], before)
+
+    def test_jammed_map_is_still_valid(self):
+        for factors in self.scenarios.values():
+            self.assertEqual(validate(apply_traffic(self.graph, factors), self.coords), [])
+
+    def test_unknown_road_is_rejected(self):
+        with self.assertRaises(ValueError):
+            apply_traffic(self.graph, {frozenset(("Uttara", "Motijheel")): 2.0})
 
 
 class ValidateTest(unittest.TestCase):
