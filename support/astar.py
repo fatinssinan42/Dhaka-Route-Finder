@@ -40,15 +40,18 @@ def make_heuristic(graph, coords, goal, objective="distance"):
     return lambda place: straight(place) * minutes_per_km
 
 
-def astar(graph, coords, start, goal, objective="distance", heuristic=None):
+def astar(graph, coords, start, goal, objective="distance", heuristic=None, weight=1.0):
     """Find the cheapest path from start to goal with A*.
 
     Expands the node with the smallest f(n) = g(n) + h(n). This is UCS on
     modified edge costs C(s1->s2) = C0(s1->s2) + h(s2) - h(s1).
     Pass heuristic=lambda p: 0 to get plain UCS behaviour.
+    weight > 1 gives weighted A* (f = g + w*h): usually fewer expansions, but
+    w*h can overestimate, so the route is no longer guaranteed optimal.
     """
     idx = COST_INDEX[objective]
-    h = heuristic or make_heuristic(graph, coords, goal, objective)
+    base_h = heuristic or make_heuristic(graph, coords, goal, objective)
+    h = base_h if weight == 1.0 else (lambda place: weight * base_h(place))
     t0 = time.perf_counter()
     tie = itertools.count()  # breaks ties in insertion order
     frontier = [(h(start), next(tie), 0.0, start)]

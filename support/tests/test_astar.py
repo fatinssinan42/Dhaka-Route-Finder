@@ -67,6 +67,16 @@ class AStarTest(unittest.TestCase):
             for goal in TOY:
                 self.assertEqual(admissibility_violations(TOY, COORDS, goal, objective), [])
 
+    def test_weight_one_is_plain_astar(self):
+        self.assertEqual(astar(TOY, COORDS, "G", "D", weight=1.0)[:2], astar(TOY, COORDS, "G", "D")[:2])
+
+    def test_heavy_weight_can_lose_optimality(self):
+        # A heavier heuristic chooses a shorter-to-the-goal but longer road route.
+        heavy_path, heavy_cost, _ = astar(TOY, COORDS, "G", "D", "distance", weight=3)
+        self.assertEqual(heavy_path, ["G", "K", "D"])
+        self.assertAlmostEqual(heavy_cost, 8.3)
+        self.assertGreater(heavy_cost, astar(TOY, COORDS, "G", "D")[1])
+
     def test_heuristic_is_zero_at_goal(self):
         h = make_heuristic(TOY, COORDS, "D", "time")
         self.assertEqual(h("D"), 0)
