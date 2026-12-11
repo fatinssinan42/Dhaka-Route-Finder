@@ -1,0 +1,16 @@
+traffic,objective,algorithm,pairs,cost,roads,expanded,max_frontier,time_ms
+none,distance,bfs,306,10.376,2.49,5.539,4.461,0.003
+none,time,bfs,306,37.621,2.49,5.539,4.461,0.003
+none,distance,ucs,306,8.954,2.732,9.0,7.35,0.008
+none,time,ucs,306,32.497,2.68,9.0,7.216,0.008
+none,distance,astar,306,8.954,2.732,4.265,6.196,0.014
+none,time,astar,306,32.497,2.68,5.735,6.686,0.017
+office_rush,time,bfs,306,47.941,2.49,5.539,4.461,0.003
+office_rush,time,ucs,306,41.386,2.758,9.0,7.258,0.009
+office_rush,time,astar,306,41.386,2.758,6.493,6.83,0.019
+hatirjheel_jam,time,bfs,306,43.477,2.49,5.539,4.461,0.003
+hatirjheel_jam,time,ucs,306,35.471,2.902,9.0,7.209,0.008
+hatirjheel_jam,time,astar,306,35.471,2.902,6.235,6.725,0.019
+old_dhaka_rush,time,bfs,306,42.768,2.49,5.539,4.461,0.003
+old_dhaka_rush,time,ucs,306,36.412,2.693,9.0,7.513,0.008
+old_dhaka_rush,time,astar,306,36.412,2.693,5.987,7.01,0.018
