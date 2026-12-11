@@ -78,6 +78,19 @@ def apply_traffic(graph, factors):
     return jammed
 
 
+def avoid_places(graph, places):
+    """Return a copy of graph without the given places and their roads.
+
+    Used for "avoid this area" requests, e.g. a road closure or a protest.
+    """
+    places = set(places)
+    unknown = places - set(graph)
+    if unknown:
+        raise ValueError(f"Unknown place(s) to avoid: {', '.join(sorted(unknown))}")
+    return {a: {b: c for b, c in nbrs.items() if b not in places}
+            for a, nbrs in graph.items() if a not in places}
+
+
 def load_map(data_dir=DATA_DIR):
     """Return (graph, coords) for the whole map."""
     coords = load_places(Path(data_dir) / "places.csv")
