@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from support.graph import ROAD_TYPES, apply_traffic, load_map, load_road_info, load_traffic, validate
+from support.graph import (ROAD_TYPES, apply_traffic, avoid_places, load_map, load_road_info, load_traffic,
+                           validate)
 
 
 class RealMapTest(unittest.TestCase):
@@ -72,6 +73,29 @@ class TrafficTest(unittest.TestCase):
     def test_unknown_road_is_rejected(self):
         with self.assertRaises(ValueError):
             apply_traffic(self.graph, {frozenset(("Uttara", "Motijheel")): 2.0})
+
+
+class AvoidPlacesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.graph, cls.coords = load_map()
+
+    def test_place_and_its_roads_are_removed(self):
+        g = avoid_places(self.graph, ["Farmgate"])
+        self.assertNotIn("Farmgate", g)
+        self.assertTrue(all("Farmgate" not in nbrs for nbrs in g.values()))
+        self.assertIn("Farmgate", self.graph)  # original map unchanged
+
+    def test_map_stays_connected_without_one_place(self):
+        coords = self.coords
+        for place in self.graph:
+            g = avoid_places(self.graph, [place])
+            problems = validate(g, {p: coords[p] for p in g})
+            self.assertEqual(problems, [], f"avoiding {place}")
+
+    def test_unknown_place_is_rejected(self):
+        with self.assertRaises(ValueError):
+            avoid_places(self.graph, ["Narnia"])
 
 
 class ValidateTest(unittest.TestCase):
