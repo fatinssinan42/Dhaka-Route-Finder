@@ -1,0 +1,13 @@
+objective,weight,avg_expanded,optimal_pct,avg_extra_cost_pct,max_extra_cost_pct
+distance,0,9,100.0,0.0,0.0
+distance,0.5,6.62,100.0,0.0,0.0
+distance,1,4.26,100.0,0.0,0.0
+distance,1.5,2.95,98.4,0.05,6.61
+distance,2,2.81,89.2,0.83,25.0
+distance,3,2.76,80.7,1.94,40.62
+time,0,9,100.0,0.0,0.0
+time,0.5,7.36,100.0,0.0,0.0
+time,1,5.74,100.0,0.0,0.0
+time,1.5,4.43,100.0,0.0,0.0
+time,2,3.57,96.1,0.27,25.64
+time,3,2.87,82.0,2.56,48.28

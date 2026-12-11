@@ -2,7 +2,7 @@
 
 networkx is an independent, widely used implementation, so if every
 route cost matches for every pair of places and both objectives, this
-gives an independent check on the normal map.
+gives an independent check on the normal and traffic maps.
 """
 
 import unittest
@@ -10,7 +10,7 @@ import unittest
 import networkx as nx
 
 from support.astar import astar
-from support.graph import load_map
+from support.graph import apply_traffic, load_map, load_traffic
 from support.search import ucs
 
 COST_INDEX = {"distance": 0, "time": 1}
@@ -29,6 +29,8 @@ class CrossCheckTest(unittest.TestCase):
     def setUpClass(cls):
         cls.graph, cls.coords = load_map()
         cls.maps = {"normal": cls.graph}
+        for name, factors in load_traffic().items():
+            cls.maps[name] = apply_traffic(cls.graph, factors)
 
     def test_costs_match_networkx_for_all_pairs(self):
         for name, graph in self.maps.items():
