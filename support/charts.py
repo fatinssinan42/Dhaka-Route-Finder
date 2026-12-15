@@ -123,6 +123,28 @@ def heuristic_weights(study, name="heuristic_weights.png"):
     return _save(fig, name)
 
 
+def map_overview(name="map_overview.png"):
+    """The whole map, with the road type shown by line style and width."""
+    import networkx as nx
+
+    from support.graph import load_map, load_road_info
+    from support.visualize import draw_map
+
+    graph, coords = load_map()
+    info = load_road_info()
+    fig, ax = plt.subplots(figsize=(6.4, 7))
+    draw_map(graph, coords, title="The map: 18 places and 30 roads", ax=ax)
+    g = nx.Graph([(a, b) for a in graph for b in graph[a]])
+    pos = {p: (lon, lat) for p, (lat, lon) in coords.items()}
+    styles = {"highway": ("#1c5cab", 3.2, "solid"), "main": ("#555555", 1.8, "solid"), "busy": ("#888888", 1.6, "dashed")}
+    for kind, (colour, width, style) in styles.items():
+        edges = [tuple(r) for r, v in info.items() if v["type"] == kind]
+        nx.draw_networkx_edges(g, pos, edgelist=edges, ax=ax, edge_color=colour, width=width, style=style,
+                               label=f"{kind} road")
+    ax.legend(frameon=False, loc="upper right", fontsize=8)
+    return _save(fig, name)
+
+
 def showcase_figures():
     """Map figures: explored places for each algorithm, and a re-plan under traffic."""
     from support.astar import astar
@@ -162,6 +184,7 @@ def main():
     ]
     if (RESULTS / "heuristic_study.csv").exists():
         made.append(heuristic_weights(_load("heuristic_study.csv")))
+    made.append(map_overview())
     showcase_figures()
     for path in made:
         print(f"saved {path.name}")

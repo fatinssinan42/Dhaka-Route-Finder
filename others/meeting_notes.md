@@ -103,3 +103,31 @@ Present: Abdullah, Pakeezah, Fatin, Nawrose
 | Pakeezah | Report sections: problem formulation, BFS and UCS, results |
 | Fatin | Report sections: A* and heuristics; traffic and avoid options in `main.py`; final README |
 | Nawrose | Report sections: visualisation and experiment setup; demo video script |
+
+## Week 7 (Dec 13 – Dec 19)
+
+Present: Abdullah, Pakeezah, Fatin, Nawrose
+
+**Done**
+- Every member wrote their report sections in `others/report_sections/`.
+- `main.py` handles traffic and places to avoid; final README written.
+- Demo video script ready.
+
+**Next (Week 8)**
+| Who | Task |
+|---|---|
+| Abdullah | Final slides; expand map and traffic sections |
+| Pakeezah | References and proofreading; expand algorithm and results sections |
+| Fatin | Expand A* sections; tidy READMEs and folders |
+| Nawrose | Map overview figure; assemble and print the final report; record the demo video |
+
+## Week 8 (Dec 20 – Dec 26)
+
+Present: Abdullah, Pakeezah, Fatin, Nawrose
+
+**Done**
+- Final report (7 pages), final slides (12 slides, 3 per member), references checked.
+
+**Next (Week 9)**
+- Everyone: rehearse own 3 slides with the speaker notes in `others/presentation/`; Nawrose keeps time.
+- Submit everything on GitHub before class 23; bring the printed report (both-sided) to class 23; present in class 24.
