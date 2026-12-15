@@ -85,3 +85,21 @@ Present: Abdullah, Pakeezah, Fatin, Nawrose
 | Pakeezah | Run the experiments and write up the results |
 | Fatin | Heuristic study: weighted A* |
 | Nawrose | Charts and showcase figures |
+
+## Week 6 (Dec 6 – Dec 12)
+
+Present: Abdullah, Pakeezah, Fatin, Nawrose
+
+**Done**
+- "Avoid this area" option; the map stays connected whichever single place is removed.
+- All-pairs experiments (4,590 runs): A* expands 53% fewer places than UCS for distance, 36% for time; BFS is not optimal in about 37% of pairs.
+- Heuristic study: weights up to 1 stay optimal; w = 3 loses optimality in about 1 route in 5.
+- Charts and showcase figures in `others/figures/`.
+
+**Next (Week 7: final report draft)**
+| Who | Task |
+|---|---|
+| Abdullah | Report sections: data and map model, traffic |
+| Pakeezah | Report sections: problem formulation, BFS and UCS, results |
+| Fatin | Report sections: A* and heuristics; traffic and avoid options in `main.py`; final README |
+| Nawrose | Report sections: visualisation and experiment setup; demo video script |
