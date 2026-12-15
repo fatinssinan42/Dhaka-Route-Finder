@@ -52,3 +52,36 @@ Present: Abdullah, Pakeezah, Fatin, Nawrose
 | Everyone | Own 2-page update report; own part of the 5-minute talk |
 | Nawrose | Update slides |
 | Fatin | README refresh, final repo check before the deadline |
+
+## Week 4 (Nov 22 – Nov 28)
+
+Present: Abdullah, Pakeezah, Fatin, Nawrose
+
+**Done**
+- Project update in class 12: slides, code and each member's 2-page update report on GitHub before the deadline.
+- Each member presented their own part of the 5-minute talk.
+
+**Next (Week 5, midterm week: light tasks)**
+| Who | Task |
+|---|---|
+| Abdullah | Traffic scenarios in `data/traffic.csv` |
+| Pakeezah | Re-planning when traffic changes the costs |
+| Fatin | Cross-check UCS and A* against networkx |
+| Nawrose | Experiment runner that saves results to CSV |
+
+## Week 5 (Nov 29 – Dec 5)
+
+Present: Abdullah, Pakeezah, Fatin, Nawrose
+
+**Done**
+- Three traffic scenarios; re-planning shows when to switch routes.
+- UCS and A* match networkx on every pair, both objectives, all scenarios.
+- `python -m support.experiments` runs every algorithm on all 306 pairs.
+
+**Next (Week 6)**
+| Who | Task |
+|---|---|
+| Abdullah | "Avoid this area" option |
+| Pakeezah | Run the experiments and write up the results |
+| Fatin | Heuristic study: weighted A* |
+| Nawrose | Charts and showcase figures |
