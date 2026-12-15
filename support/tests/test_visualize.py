@@ -6,7 +6,7 @@ from pathlib import Path
 
 from matplotlib.collections import PathCollection
 
-from support.visualize import draw_map
+from support.visualize import compare_figure, draw_map
 
 TOY = {
     "Gulshan 1": {"Mohakhali": (2.4, 14)},
@@ -34,6 +34,25 @@ class DrawMapTest(unittest.TestCase):
         # places are placed at (longitude, latitude)
         xs = [x for coll in ax.collections if isinstance(coll, PathCollection) for x, _ in coll.get_offsets()]
         self.assertAlmostEqual(min(xs), 90.390)
+
+    def test_explored_places_are_shaded(self):
+        ax = draw_map(TOY, COORDS, explored=["Gulshan 1", "Mohakhali"])
+        # one node layer for all places, one for the explored places
+        layers = [c for c in ax.collections if isinstance(c, PathCollection)]
+        self.assertEqual(len(layers), 2)
+        self.assertEqual(len(layers[1].get_offsets()), 2)
+
+
+class CompareFigureTest(unittest.TestCase):
+    def test_one_panel_per_algorithm(self):
+        path = ["Gulshan 1", "Mohakhali", "Farmgate"]
+        stats = {"expanded": 2, "max_frontier": 1, "time_ms": 0.1}
+        results = [{"label": name, "path": path, "cost": 5.6, "unit": "km", "stats": stats} for name in ("BFS", "UCS", "A*")]
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "compare.png"
+            fig = compare_figure(TOY, COORDS, results, "Test", out)
+            self.assertTrue(out.exists())
+        self.assertEqual([ax.get_title() for ax in fig.axes], ["BFS", "UCS", "A*"])
 
 
 if __name__ == "__main__":

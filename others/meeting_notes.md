@@ -22,10 +22,33 @@ Present: Abdullah, Pakeezah, Fatin, Nawrose
 
 ## Week 2 (Nov 8 – Nov 14)
 
-Present:
+Present: Abdullah, Pakeezah, Fatin, Nawrose
 
 **Done**
--
+- Map data: 18 places and 30 roads with km and minutes; loader checks pass.
+- BFS and UCS match the Week 1 hand trace; A* gives the same costs as UCS with fewer expansions.
+- Map drawing with the route highlighted; first two figures (shortest vs fastest).
 
 **Next (Week 3)**
--
+| Who | Task |
+|---|---|
+| Abdullah | Road names and types (highway, main, busy) in the data |
+| Pakeezah | Step-by-step directions for a route |
+| Fatin | `main.py` text menu and command-line options |
+| Nawrose | Side-by-side BFS / UCS / A* figure |
+
+## Week 3 (Nov 15 – Nov 21)
+
+Present: Abdullah, Pakeezah, Fatin, Nawrose
+
+**Done**
+- Road names and types added; directions merge steps on the same road.
+- `main.py` runs all three algorithms and prints a comparison table.
+- Comparison figure: BFS uses fewer roads but a longer route than UCS and A*.
+
+**Next (Week 4: project update in class 12)**
+| Who | Task |
+|---|---|
+| Everyone | Own 2-page update report; own part of the 5-minute talk |
+| Nawrose | Update slides |
+| Fatin | README refresh, final repo check before the deadline |
