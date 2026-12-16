@@ -21,7 +21,7 @@ COST_INDEX = {"distance": 0, "time": 1}
 
 def max_speed_kmh(graph):
     """Highest speed (km/h) on any road in the graph."""
-    return max(km / (mins / 60) for nbrs in graph.values() for km, mins in nbrs.values())
+    return max((km / (mins / 60) for nbrs in graph.values() for km, mins in nbrs.values()), default=0)
 
 
 def make_heuristic(graph, coords, goal, objective="distance"):
@@ -36,8 +36,10 @@ def make_heuristic(graph, coords, goal, objective="distance"):
 
     if objective == "distance":
         return straight
-    minutes_per_km = 60 / max_speed_kmh(graph)
-    return lambda place: straight(place) * minutes_per_km
+    speed = max_speed_kmh(graph)
+    if speed == 0:
+        return lambda place: 0
+    return lambda place: straight(place) * (60 / speed)
 
 
 def astar(graph, coords, start, goal, objective="distance", heuristic=None, weight=1.0):

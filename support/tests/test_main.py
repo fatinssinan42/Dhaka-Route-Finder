@@ -2,7 +2,10 @@
 
 import contextlib
 import io
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import main
 
@@ -39,6 +42,40 @@ class MainTest(unittest.TestCase):
         lines = self.run_main("--list").splitlines()
         self.assertEqual(len(lines), 18)
         self.assertIn("Bashundhara R/A", lines)
+
+    def test_traffic_reroutes_and_explains(self):
+        text = self.run_main("--start", "Gulshan 1", "--goal", "Dhanmondi 27", "--objective", "time",
+                             "--traffic", "hatirjheel_jam")
+        self.assertIn("traffic: hatirjheel_jam", text)
+        self.assertIn("Switch to Gulshan 1 -> Mohakhali -> Farmgate -> Dhanmondi 27", text)
+
+    def test_avoided_places_are_not_used(self):
+        text = self.run_main("--start", "Uttara", "--goal", "Motijheel", "--avoid", "Banani", "Gulshan 1")
+        directions = text.split("Best route")[1]
+        self.assertNotIn("Banani", directions)
+        self.assertNotIn("Gulshan 1", directions)
+
+    def test_cannot_avoid_the_destination(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.run_main("--start", "Uttara", "--goal", "Motijheel", "--avoid", "Motijheel")
+
+    def test_plot_with_no_route_after_avoiding_places(self):
+        graph, _ = main.load_map()
+        avoid = [p for p in graph if p not in {"Uttara", "Motijheel"}]
+        text = self.run_main("--start", "Uttara", "--goal", "Motijheel", "--objective", "time",
+                             "--plot", "--avoid", *avoid)
+        self.assertIn("No route exists", text)
+        self.assertIn("No route to plot.", text)
+
+    def test_web_option_writes_the_map_and_opens_the_route(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(main, "WEB_MAP", Path(d) / "map.html"), \
+                mock.patch("webbrowser.open") as opened:
+            text = self.run_main("--start", "Gulshan 1", "--goal", "Dhanmondi 27", "--objective", "time", "--web")
+            self.assertTrue((Path(d) / "map.html").exists())
+        self.assertIn("Web map saved to", text)
+        url = opened.call_args[0][0]
+        self.assertTrue(url.startswith("file:"))
+        self.assertTrue(url.endswith("#from=Gulshan%201&to=Dhanmondi%2027&obj=time&traffic=none"))
 
     def test_unknown_place_is_rejected(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
