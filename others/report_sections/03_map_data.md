@@ -6,7 +6,7 @@
 
 We selected 18 places that are well known, spread across the city and connected by main roads: Uttara, Airport, Bashundhara R/A (where NSU is located), Banani, Gulshan 1, Badda, Mohakhali, Mirpur 10, Agargaon, Farmgate, Kawran Bazar, Mohammadpur, Dhanmondi 27, Shahbag, New Market, Rampura, Malibagh and Motijheel. Each place has approximate coordinates (three decimals, about 100 m) read from Google Maps [9] (Table II). The 30 roads follow the main corridors of the city, such as Airport Road, Pragati Sarani, Hatirjheel Road, Bijoy Sarani, Begum Rokeya Sarani and Mirpur Road (Fig. 1). The average place has 3.3 roads, so the branching factor of the search is about 3.
 
-![Fig. 1. The map. Each place is drawn at its real longitude and latitude; line style shows the road type.](others/figures/map_overview.png)
+![Fig. 1. The map. Each place is drawn at its real longitude and latitude; line style shows the road type.](../figures/map_overview.png)
 
 Table: The 18 Places (Approximate Coordinates)
 | Place | Lat. (°N) | Lon. (°E) | Roads |

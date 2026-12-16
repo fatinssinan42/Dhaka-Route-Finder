@@ -32,7 +32,7 @@ Compared with normal traffic: the usual route now takes
 
 **Visualisation.** Each place is drawn at its real longitude and latitude so the map keeps the shape of the city. Roads are grey, the route is red, the start is a green square, the goal a blue triangle, and places expanded by the search are shaded (Fig. 2).
 
-![Fig. 2. Uttara to Motijheel (shortest). BFS and UCS expand 16-17 places; A* expands 14 and finds the same 24.4 km route as UCS, while BFS returns a 26.5 km route with fewer roads.](others/figures/showcase_explored.png)
+![Fig. 2. Uttara to Motijheel (shortest). BFS and UCS expand 16-17 places; A* expands 14 and finds the same 24.4 km route as UCS, while BFS returns a 26.5 km route with fewer roads.](../figures/showcase_explored.png)
 
 **Testing.** The project has 67 unit tests (Table VIII). Beyond tests of each function on small hand-checked maps, a cross-check compares the costs from our UCS and A* with networkx's implementation of Dijkstra's algorithm [5], [7] for all 324 ordered pairs, both objectives and all four maps (normal and three traffic scenarios): 2,592 comparisons, all equal.
 
