@@ -10,9 +10,9 @@ Table: Modules and Owners
 | graph.py | Load and validate the map; traffic; avoid places | Abdullah |
 | search.py, directions.py, replan.py | BFS, UCS; directions; re-planning | Pakeezah |
 | geo.py, astar.py, main.py | Haversine; A*, heuristics; program | Fatin |
-| visualize.py, experiments.py, charts.py | Maps; experiments; charts | Nawrose |
+| visualize.py, experiments.py, charts.py, webmap.py | Maps; experiments; charts; web map | Nawrose |
 
-**Program.** main.py offers a numbered menu or command-line options for the start, the destination, the objective, an optional traffic scenario and places to avoid. It runs BFS, UCS and A*, prints a comparison table (cost, roads, nodes expanded, largest frontier, run time) and step-by-step directions in which consecutive steps on the same road are merged. With traffic it also explains whether the usual route should be kept or changed, and by how much time. A --plot option saves a map of the routes. A shortened example of the output:
+**Program.** main.py offers a numbered menu or command-line options for the start, the destination, the objective, an optional traffic scenario and places to avoid. It runs BFS, UCS and A*, prints a comparison table (cost, roads, nodes expanded, largest frontier, run time) and step-by-step directions in which consecutive steps on the same road are merged. With traffic it also explains whether the usual route should be kept or changed, and by how much time. A --plot option saves a map of the routes, and a --web option opens the route in the interactive browser map. A shortened example of the output:
 
 ```
 $ python main.py --start "Gulshan 1" --goal "Dhanmondi 27"
@@ -34,12 +34,16 @@ Compared with normal traffic: the usual route now takes
 
 ![Fig. 2. Uttara to Motijheel (shortest). BFS and UCS expand 16-17 places; A* expands 14 and finds the same 24.4 km route as UCS, while BFS returns a 26.5 km route with fewer roads.](../figures/showcase_explored.png)
 
-**Testing.** The project has 67 unit tests (Table VIII). Beyond tests of each function on small hand-checked maps, a cross-check compares the costs from our UCS and A* with networkx's implementation of Dijkstra's algorithm [5], [7] for all 324 ordered pairs, both objectives and all four maps (normal and three traffic scenarios): 2,592 comparisons, all equal.
+**Interactive Offline Web Map.** To let users explore routes interactively without running a web server, `support/webmap.py` precomputes every ordered start-goal pair (306 pairs) across both objectives (distance and time), all four traffic states (normal plus the three traffic scenarios), and all three Python search implementations (BFS, UCS and A*). Each precomputed result stores the chosen path, total cost, expanded count, maximum frontier size and exact `expanded_order`, embedded directly as compact JSON inside a single self-contained HTML/SVG file (`others/web_map.html`). Because all routes and coordinates are embedded in the file, the page works completely offline while optionally overlaying OpenStreetMap street tiles when an internet connection is available. Users can select any two places, switch objectives or traffic scenarios, compare all three algorithms side by side, inspect turn-by-turn directions and traffic re-planning advice, and animate the search expansion order step by step (Fig. 3). Passing `--web` to `main.py` generates the file and opens it directly to the requested route via URL hash parameters.
+
+![Fig. 3. Interactive offline web map (`others/web_map.html`) showing Uttara to Motijheel (shortest route) with A* selected, numbered expansion order on explored places, and side-by-side BFS, UCS and A* comparison cards.](../figures/web_map.png)
+
+**Testing.** The project has 76 unit tests (Table VIII). Beyond tests of each function on small hand-checked maps, a cross-check compares the costs from our UCS and A* with networkx's implementation of Dijkstra's algorithm [5], [7] for all 324 ordered pairs, both objectives and all four maps (normal and three traffic scenarios): 2,592 comparisons, all equal.
 
 Table: Unit Tests
 | Test file | What it checks | Tests |
 |---|---|---|
 | test_graph | Data checks, road types, traffic, avoid | 17 |
-| test_search, test_directions, test_replan | Hand trace, edge cases, directions, re-planning | 16 |
-| test_astar, test_heuristic_study, test_crosscheck, test_main | Heuristics, admissibility, networkx, program | 24 |
+| test_search, test_directions, test_replan, test_webmap | Hand trace, edge cases, directions, re-planning, web map data | 23 |
+| test_astar, test_heuristic_study, test_crosscheck, test_main | Heuristics, admissibility, networkx, program | 26 |
 | test_visualize, test_experiments, test_charts | Figures, experiment runner, charts | 10 |

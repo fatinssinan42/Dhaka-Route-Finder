@@ -6,6 +6,6 @@ We ran every algorithm on all 306 ordered pairs of different places, for both ob
 
 The experiment pipeline has three steps: experiments.py runs the searches and writes one row per search to a CSV file; it then averages each measure per algorithm, objective and traffic scenario into a summary file; and charts.py turns both files into the figures of this report. Keeping the raw rows means every number in the report can be traced back and recomputed.
 
-![Fig. 3. Median run time per search on our computer. A* computes a haversine distance at every expansion, so it is slower in milliseconds despite expanding fewer places.](../figures/run_time.png)
+![Fig. 4. Median run time per search on our computer. A* computes a haversine distance at every expansion, so it is slower in milliseconds despite expanding fewer places.](../figures/run_time.png)
 
-We use nodes expanded as the main measure of search effort, because it does not depend on the computer, and report run time separately (Fig. 3). All experiments are reproducible with python -m support.experiments and python -m support.heuristic_study, and the raw results are stored as CSV files in others/results/.
+We use nodes expanded as the main measure of search effort, because it does not depend on the computer, and report run time separately (Fig. 4). All experiments are reproducible with python -m support.experiments and python -m support.heuristic_study, and the raw results are stored as CSV files in others/results/.
