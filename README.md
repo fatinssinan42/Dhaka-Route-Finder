@@ -4,6 +4,15 @@
 
 Dhaka Route Finder finds the best route between 18 well-known places in Dhaka using three search algorithms from the course: **Breadth-First Search (BFS)**, **Uniform Cost Search (UCS)** and **A\* search**. Every road has two costs, distance (km) and travel time (min), so the user can ask for the **shortest** or the **fastest** route, and the answers are often different. The program also handles **traffic scenarios**, **re-planning** and **places to avoid**, and draws the routes on a map.
 
+## Final project
+
+- [One-minute demo video](others/demo_video.mp4) shows the Python command, the interactive map, a traffic reroute, and the saved route plot. The video is silent and captioned. [Direct MP4](https://raw.githubusercontent.com/fatinssinan42/Dhaka-Route-Finder/main/others/demo_video.mp4)
+- [Final presentation](others/final_presentation.pptx) opens with the embedded demo. Download the file to run the slideshow.
+- [Final report (PDF)](others/final_report.pdf) covers the design, experiments, and individual contributions.
+- [Run the project](#how-to-run) for the setup commands. You can also download [`web_map.html`](others/web_map.html) from GitHub and open the saved file directly in a browser.
+
+The illustration below shows how all three algorithms search the same road network. The program loads road distances and travel times from `data/`, applies the selected traffic or places to avoid, then runs the search and returns the route, directions, and search statistics. In the demo, the normal route takes **25 minutes**. During the simulated Hatirjheel jam that same route takes **53 minutes**, while the fastest alternative takes **36 minutes**.
+
 ![Shortest route found by BFS, UCS and A*](others/figures/showcase_explored.png)
 
 ## Features
